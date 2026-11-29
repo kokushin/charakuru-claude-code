@@ -6,7 +6,7 @@ A Claude Code skill for running [Charakuru (きゃらくる)](https://github.com
 
 > **Unofficial**: This skill was made independently of Charakuru. It is not an official skill or distribution of the Charakuru project.
 
-Charakuru is a kit designed for working with Codex. This skill covers what changes when Claude Code is the main agent instead, within model production (source illustration → VRM with expressions): who does what (Codex CLI for image generation only, Tripo Studio through browser control), the checkpoints before spending credits, and the problems that came up in a real production and how they were fixed. It does not include the kit itself (the app and its per-stage Skills); get the kit separately.
+Charakuru is a kit designed for working with Codex. This skill covers what changes when Claude Code is the main agent instead, within model production (source illustration → VRM with expressions): who does what (Codex CLI for image generation only, Tripo Studio through its official MCP, or through browser control when the MCP is not used), the checkpoints before spending credits, and the problems that came up in a real production and how they were fixed. It does not include the kit itself (the app and its per-stage Skills); get the kit separately.
 
 ## Contents
 
@@ -15,6 +15,7 @@ Charakuru is a kit designed for working with Codex. This skill covers what chang
 | `SKILL.md` | Overall flow, division of roles, guiding principles |
 | `references/setup.md` | Requirements, Windows / macOS notes, rules for generating images with Codex |
 | `references/stages.md` | Notes for each stage (image assets, Tripo, materials, proportions, rigging, T-pose fix) |
+| `references/tripo-mcp.md` | How Claude reaches Tripo Studio (checking for and installing the official MCP, falling back to the browser) and each stage's operations over the MCP |
 | `references/expressions.md` | Authoring expressions with Blender in the background (including fused lip seams) and exporting a VRM with expressions |
 | `references/pitfalls.md` | Symptom → cause → fix |
 | `scripts/` | bash / Blender / Node helper scripts (below) |
@@ -23,6 +24,7 @@ Charakuru is a kit designed for working with Codex. This skill covers what chang
 | --- | --- |
 | `codex_img.sh` | Calls Codex CLI's built-in image_gen exactly once and saves the PNG to the given path |
 | `stage_tripo_zip.sh` | Extracts a Tripo textured ZIP to a short path and lays the files out flat (works around the Windows path length limit; never deletes existing folders) |
+| `tripo_mcp_transfer.sh` | Uploads to and downloads from the Tripo MCP's signed URLs (keeps the URL off the command line and out of the output; never overwrites existing files) |
 | `rotate_fbx.py` | Fixes the orientation of an unrigged FBX returned by Tripo with a Z-axis rotation |
 | `inspect_rig.py` | Lists the bone hierarchy and positions, and mesh weights, shape keys and materials |
 | `vrma_arm_angles.mjs` | Checks the arm angles in the motion-check VRMA to find a rest-pose offset |
@@ -55,7 +57,9 @@ Charakuru is a kit designed for working with Codex. This skill covers what chang
 - The Charakuru kit (release ZIP), Node.js 22 or later
 - Blender 5.2 or later, VRM Add-on for Blender
 - Codex CLI (for image generation)
-- Chrome and Claude in Chrome (to operate Tripo Studio), a Tripo account and credits
+- A Tripo account and credits
+- The official Tripo Studio MCP (recommended; if it is not installed, Claude asks before the first Tripo operation whether to install it)
+- Chrome and Claude in Chrome (to read the app's request text, and to operate Tripo Studio when the MCP is not used)
 - bash: on Windows, [Git for Windows](https://gitforwindows.org/) (Git Bash, which also ships `unzip` and `cygpath`); on macOS, the stock bash works
 - Optional: Pillow (for comparison images)
 
@@ -63,7 +67,7 @@ Tested with: Charakuru 1.1.0, Blender 5.2, Windows (production) and macOS (verif
 
 ## Notes
 
-- Tripo operations consume credits. This skill tells Claude to agree on a credit limit first and to generate only after the user approves the reference images.
+- Tripo operations consume credits (the same Studio credits through the MCP or the browser). This skill tells Claude to agree on a credit limit first and to generate only after the user approves the reference images.
 - Use of Charakuru itself is governed by its [LICENSE](https://github.com/nanocle/Charakuru/blob/main/LICENSE) (Charakuru Source-Available License). Business use is subject to conditions based on revenue and funding.
 - Follow the terms of each asset, such as reference images. The user decides the VRM metadata (authors, usage terms).
 - The Tripo settings mentioned are examples from a production in October 2026.

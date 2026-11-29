@@ -6,7 +6,7 @@
 
 > **非官方**：本 Skill 独立于 Charakuru 项目制作，并非 Charakuru 官方的 Skill 或分发物。
 
-Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Claude Code 担任主要 Agent 的情况，在模型制作（原图 → 带表情的 VRM）的范围内，整理了分工（图片生成只交给 Codex CLI，Tripo Studio 通过浏览器操作）、消耗积分前的确认点，以及实际制作中遇到的问题和解决方法。本仓库不包含套件本身（应用和各阶段的 Skills），请自行获取套件。
+Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Claude Code 担任主要 Agent 的情况，在模型制作（原图 → 带表情的 VRM）的范围内，整理了分工（图片生成只交给 Codex CLI，Tripo Studio 通过官方 MCP 操作，无法使用时通过浏览器操作）、消耗积分前的确认点，以及实际制作中遇到的问题和解决方法。本仓库不包含套件本身（应用和各阶段的 Skills），请自行获取套件。
 
 ## 内容
 
@@ -15,6 +15,7 @@ Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Clau
 | `SKILL.md` | 整体流程、分工、判断原则 |
 | `references/setup.md` | 所需环境、Windows / macOS 注意事项、用 Codex 生成图片时的约定 |
 | `references/stages.md` | 各阶段笔记（图片素材、Tripo、素材化、头身比例、绑定、T 姿势修正） |
+| `references/tripo-mcp.md` | Tripo Studio 的操作途径（检查与安装官方 MCP、切换到浏览器），以及通过 MCP 完成各阶段的操作 |
 | `references/expressions.md` | 在后台 Blender 中制作表情的方法（包括处理融合在一起的唇缝），以及导出带表情的 VRM |
 | `references/pitfalls.md` | 症状 → 原因 → 解决方法一览 |
 | `scripts/` | bash / Blender / Node 辅助脚本（见下表） |
@@ -23,6 +24,7 @@ Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Clau
 | --- | --- |
 | `codex_img.sh` | 只调用一次 Codex CLI 内置的 image_gen，将 PNG 保存到指定路径 |
 | `stage_tripo_zip.sh` | 将 Tripo 带纹理的 ZIP 解压到短路径，并把文件平铺放置（应对 Windows 路径长度限制，不会删除已有文件夹） |
+| `tripo_mcp_transfer.sh` | 向 Tripo MCP 的签名 URL 上传、从中下载（不把 URL 留在命令行和输出中，不覆盖已有文件） |
 | `rotate_fbx.py` | 通过绕 Z 轴旋转，修正 Tripo 返回的 FBX（无绑定）的朝向 |
 | `inspect_rig.py` | 列出骨骼层级与位置，以及网格的权重、形态键和材质 |
 | `vrma_arm_angles.mjs` | 检查动作确认用动作（VRMA）的手臂角度，找出基本姿势的偏差 |
@@ -55,7 +57,9 @@ Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Clau
 - Charakuru 分发套件（Releases 中的 ZIP）、Node.js 22 及以上
 - Blender 5.2 及以上、VRM Add-on for Blender
 - Codex CLI（用于图片生成）
-- Chrome 与 Claude in Chrome（用于操作 Tripo Studio）、Tripo 账户与积分
+- Tripo 账户与积分
+- Tripo Studio 官方 MCP（推荐。未安装时，会在第一次操作 Tripo 之前询问是否安装）
+- Chrome 与 Claude in Chrome（读取应用的委托文本，以及不使用 MCP 时操作 Tripo Studio）
 - bash：Windows 使用 [Git for Windows](https://gitforwindows.org/)（Git Bash，附带 `unzip` 和 `cygpath`），macOS 使用系统自带的 bash 即可
 - 可选：Pillow（用于制作对比图）
 
@@ -63,7 +67,7 @@ Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Clau
 
 ## 注意事项
 
-- Tripo 的操作会消耗积分。本 Skill 要求先约定积分上限，并在用户批准参考图之后再生成。
+- Tripo 的操作会消耗积分（无论通过 MCP 还是浏览器，消耗的都是同一份 Studio 积分）。本 Skill 要求先约定积分上限，并在用户批准参考图之后再生成。
 - Charakuru 本身的使用请遵守其 [LICENSE](https://github.com/nanocle/Charakuru/blob/main/LICENSE)（Charakuru Source-Available License）。业务使用需满足基于收入和融资额的条件。
 - 参考图等素材请遵守各自的使用条款。VRM 的元数据（作者、使用条件）由用户决定。
 - 文中 Tripo 的设置值为 2026 年 10 月的制作示例。

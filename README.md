@@ -6,7 +6,7 @@
 
 > **非公式**: この Skill はきゃらくる本家とは別に作られたもので、本家の公式な Skill や配布物ではありません。
 
-きゃらくるは Codex での作業を前提にしたキットです。この Skill は、Claude Code が主担当で回すときの役割分担（画像生成だけ Codex CLI、Tripo Studio はブラウザ操作）、クレジットを使う前の確認地点、実際の制作で起きた問題と直し方を、モデル制作（元絵 → 表情付き VRM）の範囲でまとめています。キットの中身（アプリ、工程別 Skills）は含みません。キットは各自で入手してください。
+きゃらくるは Codex での作業を前提にしたキットです。この Skill は、Claude Code が主担当で回すときの役割分担（画像生成だけ Codex CLI、Tripo Studio は公式 MCP、使えなければブラウザ操作）、クレジットを使う前の確認地点、実際の制作で起きた問題と直し方を、モデル制作（元絵 → 表情付き VRM）の範囲でまとめています。キットの中身（アプリ、工程別 Skills）は含みません。キットは各自で入手してください。
 
 ## 中身
 
@@ -15,6 +15,7 @@
 | `SKILL.md` | 全体の流れ、役割分担、判断の原則 |
 | `references/setup.md` | 必要な環境、Windows / macOS の注意、Codex で画像を作るときの約束 |
 | `references/stages.md` | 工程ごとのメモ（画像素材、Tripo、素材化、頭身、リグ、Tポーズ補正） |
+| `references/tripo-mcp.md` | Tripo Studio の操作経路（公式 MCP の確認・導入・ブラウザへの切り替え）と、MCP での各工程の操作 |
 | `references/expressions.md` | 表情制作を背景の Blender で進める方法（融合した唇の縫い目への対処を含む）と、表情付き VRM の書き出し |
 | `references/pitfalls.md` | 症状 → 原因 → 直し方の一覧 |
 | `scripts/` | bash / Blender / Node の補助スクリプト（下表） |
@@ -23,6 +24,7 @@
 | --- | --- |
 | `codex_img.sh` | Codex CLI の組み込み image_gen を1回だけ呼び、指定パスに PNG を保存 |
 | `stage_tripo_zip.sh` | Tripo のテクスチャ付き ZIP を短いパスに展開してフラットに置く（Windows のパス長対策。既存フォルダは消さない） |
+| `tripo_mcp_transfer.sh` | Tripo MCP の署名付き URL へのアップロード・ダウンロード（URL をコマンドや出力に出さない。既存ファイルは上書きしない） |
 | `rotate_fbx.py` | Tripo の返却 FBX（リグなし）の向きを Z 軸回転で補正 |
 | `inspect_rig.py` | 骨の階層・位置、メッシュのウェイト・シェイプキー・材質を一覧 |
 | `vrma_arm_angles.mjs` | 動作確認用モーション（VRMA）の腕の角度を確認し、基本姿勢のずれを見つける |
@@ -55,7 +57,9 @@
 - きゃらくる配布キット、Node.js 22 以上
 - Blender 5.2 以降、VRM Add-on for Blender
 - Codex CLI（画像生成に使う）
-- Chrome と Claude in Chrome（Tripo Studio の操作）、Tripo のアカウントとクレジット
+- Tripo のアカウントとクレジット
+- Tripo Studio の公式 MCP（推奨。入っていなければ、最初の Tripo 操作の前に導入してよいか聞きます）
+- Chrome と Claude in Chrome（アプリの依頼文の読み取りと、MCP を使わない場合の Tripo Studio の操作）
 - bash: Windows は [Git for Windows](https://gitforwindows.org/)（Git Bash。`unzip`・`cygpath` も同梱）、macOS は標準の bash で動きます
 - 任意: Pillow（比較画像の作成）
 
@@ -63,7 +67,7 @@
 
 ## 注意
 
-- Tripo の操作はクレジットを消費します。この Skill は、最初にクレジットの上限を合意し、参照画像をユーザーが承認してから生成するよう指示しています。
+- Tripo の操作はクレジットを消費します（MCP でもブラウザでも同じ Studio のクレジットです）。この Skill は、最初にクレジットの上限を合意し、参照画像をユーザーが承認してから生成するよう指示しています。
 - きゃらくる本体の利用は、きゃらくるの [LICENSE](https://github.com/nanocle/Charakuru/blob/main/LICENSE)（Charakuru Source-Available License）に従ってください。業務での利用には、売上・資金調達額による条件があります。
 - 参照画像などの素材は、それぞれの利用規約に従ってください。VRM のメタデータ（作者・利用条件）はユーザーが決めます。
 - 記載の Tripo の設定値は、2026年10月時点の制作例です。
