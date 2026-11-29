@@ -58,7 +58,7 @@ Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Clau
 - Blender 5.2 及以上、VRM Add-on for Blender
 - Codex CLI（用于图片生成）
 - Tripo 账户与积分
-- Tripo Studio 官方 MCP（推荐。未安装时，会在第一次操作 Tripo 之前询问是否安装）
+- Tripo Studio 官方 MCP（推荐。未安装时，会在第一次操作 Tripo 之前询问是否安装；未登录时，会引导完成登录）
 - Chrome 与 Claude in Chrome（读取应用的委托文本，以及不使用 MCP 时操作 Tripo Studio）
 - bash：Windows 使用 [Git for Windows](https://gitforwindows.org/)（Git Bash，附带 `unzip` 和 `cygpath`），macOS 使用系统自带的 bash 即可
 - 可选：Pillow（用于制作对比图）

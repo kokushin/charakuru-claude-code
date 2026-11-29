@@ -58,7 +58,7 @@
 - Blender 5.2 以降、VRM Add-on for Blender
 - Codex CLI（画像生成に使う）
 - Tripo のアカウントとクレジット
-- Tripo Studio の公式 MCP（推奨。入っていなければ、最初の Tripo 操作の前に導入してよいか聞きます）
+- Tripo Studio の公式 MCP（推奨。入っていなければ、最初の Tripo 操作の前に導入してよいか聞きます。サインインしていなければ手順を案内します）
 - Chrome と Claude in Chrome（アプリの依頼文の読み取りと、MCP を使わない場合の Tripo Studio の操作）
 - bash: Windows は [Git for Windows](https://gitforwindows.org/)（Git Bash。`unzip`・`cygpath` も同梱）、macOS は標準の bash で動きます
 - 任意: Pillow（比較画像の作成）

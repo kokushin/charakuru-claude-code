@@ -58,7 +58,7 @@ Charakuru는 Codex로 작업하는 것을 전제로 한 키트입니다. 이 Ski
 - Blender 5.2 이상, VRM Add-on for Blender
 - Codex CLI(이미지 생성용)
 - Tripo 계정과 크레딧
-- Tripo Studio 공식 MCP(권장. 설치되어 있지 않으면 첫 Tripo 조작 전에 설치해도 되는지 묻습니다)
+- Tripo Studio 공식 MCP(권장. 설치되어 있지 않으면 첫 Tripo 조작 전에 설치해도 되는지 묻고, 로그인되어 있지 않으면 로그인 방법을 안내합니다)
 - Chrome과 Claude in Chrome(앱의 의뢰문 읽기, MCP를 쓰지 않을 때의 Tripo Studio 조작)
 - bash: Windows는 [Git for Windows](https://gitforwindows.org/)(Git Bash. `unzip`·`cygpath`도 포함), macOS는 기본 bash로 동작합니다
 - 선택: Pillow(비교 이미지 생성)

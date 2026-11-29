@@ -10,7 +10,7 @@
 | VRM Add-on for Blender | Blender の拡張機能として導入。`--factory-startup` でも読み込まれる |
 | bash | `<skill>/scripts/*.sh` 用。Windows は Git for Windows の Git Bash（`unzip`・`cygpath` 同梱）、macOS は標準の bash（3.2）で動く |
 | Codex CLI | `codex exec` が動き、組み込みの image_gen が使えること。最初に1枚生成して確認する |
-| Tripo Studio MCP（推奨） | Tripo 公式の MCP（`https://msapi.tripo3d.ai/mcp`）。`claude mcp list` で確認する。入っていなければ、導入してよいかユーザーに聞いてから追加し、サインインはユーザーが行う（[Tripo の操作経路](tripo-mcp.md#操作経路を決める)） |
+| Tripo Studio MCP（推奨） | Tripo 公式の MCP（`https://msapi.tripo3d.ai/mcp`）。`claude mcp list` で確認する。入っていなければ、導入してよいかユーザーに聞いてから追加する。サインインはユーザーが行い、していなければ Claude が手順を案内する（[Tripo の操作経路](tripo-mcp.md#操作経路を決める)、[ログイン手順](tripo-mcp.md#ログイン手順を案内する)） |
 | curl（HTTP/2 対応） | MCP 経路のアップロード・ダウンロード用（`<skill>/scripts/tripo_mcp_transfer.sh`）。macOS 標準、Git for Windows 同梱のものでよい |
 | Chrome ＋ Claude in Chrome | アプリの依頼文の読み取りと、Tripo をブラウザで操作する場合（MCP を使わないとき、MCP にない操作）に使う。Tripo Studio にログイン済みのタブを使う。ログインはユーザーが行い、Claude は認証情報を入力しない |
 | Pillow（任意） | `<skill>/scripts/contact.py` などの画像スクリプト用。システムの Python がなければ、Blender 同梱の Python で `-m pip install --target <dir> pillow` し、`PYTHONPATH=<dir>` を付けて実行する |

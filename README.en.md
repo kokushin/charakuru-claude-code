@@ -58,7 +58,7 @@ Charakuru is a kit designed for working with Codex. This skill covers what chang
 - Blender 5.2 or later, VRM Add-on for Blender
 - Codex CLI (for image generation)
 - A Tripo account and credits
-- The official Tripo Studio MCP (recommended; if it is not installed, Claude asks before the first Tripo operation whether to install it)
+- The official Tripo Studio MCP (recommended; if it is not installed, Claude asks before the first Tripo operation whether to install it, and if you are not signed in, it walks you through signing in)
 - Chrome and Claude in Chrome (to read the app's request text, and to operate Tripo Studio when the MCP is not used)
 - bash: on Windows, [Git for Windows](https://gitforwindows.org/) (Git Bash, which also ships `unzip` and `cygpath`); on macOS, the stock bash works
 - Optional: Pillow (for comparison images)
