@@ -98,7 +98,7 @@ Claude はパスワードを尋ねたり入力したりしません。サイン�
    EOF
    ```
 
-4. 成功したら、許可の `object_key` を次の入力に使います（画像は `image_key` や各方向の欄、モデルは `tripo_import_model` の `resource_key`）。モデルはインポートのタスク完了を待ち、返った `model_id` を以降の `source_model_id` にします。`tripo_import_model` のオプション（`skip_normalization`・`use_original_uv`・`transform_matrix`）は指定しません。既定では大きさと位置が正規化されますが、キットの組立（`assemble`）と骨の読み戻し（`import-bones.mjs`）がその変更を取り除く前提です。
+4. 成功したら、許可の `object_key` を次の入力に使います（画像は `image_key` や各方向の欄、モデルは `tripo_import_model` の `resource_key`）。モデルはインポートのタスク完了を待ち、返った `model_id` を以降の `source_model_id` にします。`tripo_import_model` の `skip_normalization`・`use_original_uv` は指定しません。既定では大きさと位置が正規化されますが、キットの組立（`assemble`）と骨の読み戻し（`import-bones.mjs`）がその変更を取り除く前提です。向きの補正（`transform_matrix`）は下の「アップロード時の向き」に従います。
 
 ## 受け取る
 
@@ -124,10 +124,22 @@ MCP のモデル ID は UUID なので、`prepare` の `--model` にそのまま
 | 工程 | ブラウザでの操作（キット） | MCP での操作 |
 | --- | --- | --- |
 | 候補 | 4方向マルチビュー、Smart Mesh P2.0、四角面、25,000、生成数4 | 各方向の画像を送る → `tripo_multiview_to_model`（`front`・`left`・`right`・`back`、`family: smart_mesh`、`model_version: Nexus-v2.0-20260801`（P2）、`quad: true`、`face_limit: 25000`、`texture: true`）→ 候補ごとに FBX を書き出して受け取る → `candidates` で登録 |
-| セグメンテーション | 採用モデルを GLB（三角面）で書き出し、再アップロードして粗めのセグメンテーション | GLB を送る → `tripo_import_model` → `tripo_segment_model`（`segmentation_granularity: simple`＝粗め）→ 部品一覧を確かめて FBX を書き出して受け取る |
-| Smart UV | グループごとの FBX をアップロードして Smart UV | FBX を送る → `tripo_import_model` → `tripo_uv_unwrap` |
+| セグメンテーション | 採用モデルを GLB（三角面）で書き出し、再アップロードして向きを確かめ、粗めのセグメンテーション | GLB を送る → `tripo_import_model`（向きを確かめ、横向きなら回転付きで入れ直す）→ `tripo_segment_model`（`segmentation_granularity: simple`＝粗め）→ 部品一覧を確かめて FBX を書き出して受け取る |
+| Smart UV | グループごとの FBX をアップロードし、X=0°・Y=90°・Z=0° で正面に合わせて Smart UV | FBX を送る → `tripo_import_model`（Y 軸 90° の回転を付ける）→ 向きを確かめる → `tripo_uv_unwrap` |
 | 再テクスチャ | 正面・背面の参照画像、4K、Remove Lighting は設定どおり | 正面・背面の PNG を送る → `tripo_texture_model`（UV 済みのモデル、`images` の正面・背面、`texture_quality: detailed`＝4K、Remove Lighting に当たる `delight` は `production.settings.removeLighting`）→ FBX を書き出して受け取る |
-| リグ | 頭＋体の FBX をアップロードして自動リグ、骨のプレビューを確認 | FBX を送る → `tripo_import_model` → 正面向きを確認 → `tripo_rig_model`（`topology: biped`、`spec` は下の「リグ」）→ FBX を書き出して受け取る |
+| リグ | 頭＋体の FBX をアップロードし、X=0°・Y=90°・Z=0° で正面に合わせ、スケルトンプリセット VRM でリグ、骨のプレビューを確認 | FBX を送る → `tripo_import_model`（Y 軸 90° の回転を付ける）→ 向きを確かめる → `tripo_rig_model`（`topology: biped`、`spec: vrm`）→ 骨を含む FBX を書き出して受け取る |
+
+### アップロード時の向き
+
+キット 1.1.1 は、キットが書き出した FBX を Tripo にアップロードするとき、「最適な角度を見つける」画面で **X=0°、Y=90°、Z=0°** にするよう求めています（0° のままだと横向きになる）。セグメンテーション用の GLB は、画面で確かめて横向きなら Y=90° にします。MCP にはこの画面がないので、`tripo_import_model` の `transform_matrix`（4×4 行列を16個の数で渡す）で Y 軸まわり 90° の回転を付けます。
+
+- 行列の並び（行優先か列優先か）と、Studio の「Y=90°」がどちら向きの回転かは、まだ確かめられていません（2026年11月時点）。候補は次の2つで、互いに逆向きの回転です。
+  - A: `[0,0,1,0, 0,1,0,0, -1,0,0,0, 0,0,0,1]`
+  - B: `[0,0,-1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1]`
+- **有料の処理の前に向きを確かめます。** インポートはクレジットを使いません。インポート後に `tripo_get_model_asset` の `model_url`（GLB。書き出しの回数にも数えられない）を `tripo_mcp_transfer.sh get` で取得し、Blender で読んで正面・上下を元のモデルと比べます。Meshopt 圧縮で読めなければ、Tripo 公式 Skill の手順（glTF Transform で展開）を使います。後ろ向きなら、もう一方の行列で、新しい `idempotency_key` を使ってインポートし直します。
+- 正しかった行列は作業ログに残し、同じ制作の以降のアップロードに使います。それでも、アップロードごとに有料の処理の前に向きを確かめます（キットもアップロードのたびに確認を求めている）。
+- セグメンテーション用の GLB は、まず回転なしでインポートして確かめ、横向きなら回転付きでインポートし直します。FBX での結果を根拠に、GLB にも無条件で同じ回転を付けません（キットの規則）。
+- ローカルで回したモデルに重ね掛けしません。返却物の向きは別に確かめ、キットの `returns` の `rotation` に同じ値をそのまま書きません（キットの規則）。
 
 ### 候補
 
@@ -144,12 +156,12 @@ MCP のモデル ID は UUID なので、`prepare` の `--model` にそのまま
 - 返却物の向きは従来どおり候補・基準と重ねて比べます（ブラウザ版でも Z 軸 90° 回転して戻ったことがある）。
 - `tripo_uv_unwrap` の説明は「UV を展開する」だけで、Studio の Smart UV と同じ処理かは書かれていません（2026年11月時点）。最初に使うときはユーザーにそう伝え、MCP で試すか、その操作だけブラウザで行うかを決めてもらいます。MCP で試したら、返ってきた UV を Blender で確かめます。
 - 再メッシュ・ポリゴン削減（`tripo_remesh_model`、`tripo_smart_low_poly_model`）は使いません（キットの規則）。
-- ブラウザ版では、アップロード画面の実プレビューで向き（顔の前方向・上下）を確かめていました。MCP にはその画面がないので、送る前に Blender で向きを確かめ、インポート後に資産のプレビュー画像（`tripo_get_model_asset` が返す場合）を取得して見ます。キットの規則どおり、90° を重ね掛けしません。
+- アップロードしたモデルの向きは、下の「アップロード時の向き」で確かめてから有料の処理を投げます。
 
 ### リグ
 
-- `spec`（骨の規約）は、ブラウザ版で選んでいたものに合わせます。この Skill の制作例は Mixamo 形式だったので `mixamo` です。選択肢には `vrm` もありますが、キットは骨の配置だけを読み戻すので、最初の1件で `import-bones.mjs` が読めることを確かめてから変えます。
-- 正面を向いていないと骨がずれます（[落とし穴集](pitfalls.md)）。送る前に Blender で正面向きにし、インポート後にプレビュー画像があれば見てから `tripo_rig_model` を投げます。
+- **骨の種類は `spec: vrm`**: キット 1.1.1 はスケルトンプリセット VRM のリグを求めています（Studio の「リグ」タブ →「スケルトンプリセット」→「VRM」に当たる）。`topology: biped` と合わせて指定し、作業ログに「リグ: VRM」と「書き出し: FBX・Blender プリセット」を分けて残します。VRM 以外で作った既存の返却物は取り込まず、骨名の付け替えで代用しません（キットの規則）。1.1.0 以前の制作例は Mixamo 形式でした。
+- 正面を向いていないと骨がずれます（[落とし穴集](pitfalls.md)）。下の「アップロード時の向き」で正面・上下を確かめてから `tripo_rig_model` を投げます。返ってきた骨の前後・左右・上下も、元の頭＋体と比べて確かめます。
 - 返ってきた骨は、Blender で読んで位置を確かめてから（`<skill>/scripts/inspect_rig.py`、背景レンダー）キットの `import-bones.mjs` に渡します。リグ付きの返却物に `rotate_fbx.py` は使いません。
 
 ## 公式ドキュメントにある注意

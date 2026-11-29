@@ -28,14 +28,14 @@ Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Clau
 | `rotate_fbx.py` | 通过绕 Z 轴旋转，修正 Tripo 返回的 FBX（无绑定）的朝向 |
 | `inspect_rig.py` | 列出骨骼层级与位置，以及网格的权重、形态键和材质 |
 | `vrma_arm_angles.mjs` | 检查动作确认用动作（VRMA）的手臂角度，找出基本姿势的偏差 |
-| `fix_tpose.py` | 将基本姿势修正为真正的 T 姿势，并添加前臂和手部碰撞体 |
+| `fix_tpose.py` | 将基本姿势修正为真正的 T 姿势，并添加前臂和手部碰撞体（用于套件 1.1.0 及以前制作的模型；1.1.1 由套件自动处理） |
 | `ea_run.py` | 在后台 Blender 中挂载套件的表情辅助工具并执行代码片段 |
 | `ea_zoom.py` | 表情特写拍摄（已考虑相机裁剪和状态保存方面的注意事项） |
 | `ea_mouth_arcs.py` | 从没有开口的唇缝中求出上下唇缘的弧线 |
 | `ea_mouth_parts.py` | 让口腔内的独立部件跟随嘴唇，并放大张嘴类表情 |
 | `grid_crop.py` / `contact.py` / `label_grid.py` | 用于读取标记点的放大网格，以及用于比较的拼图 |
-| `make_vrm_expressions.py` | 将表情键分配给 VRM 1.0 表情，并另存为新的 VRM（`--no-mouth` 时仅含眼睛和眉毛） |
-| `patch_vrm.mjs` | 将应用导出的 VRM 的元数据（名称、作者、使用条件）复制到派生的 VRM |
+| `make_vrm_expressions.py` | 将表情键分配给 VRM 1.0 表情，并另存为新的 VRM（`--no-mouth` 时仅含眼睛和眉毛；用于套件 1.1.0 及以前，1.1.1 由套件整合进 VRM） |
+| `patch_vrm.mjs` | 将应用导出的 VRM 的元数据（名称、作者、使用条件）复制到派生的 VRM（用于套件 1.1.0 及以前） |
 
 ## 使用方法
 
@@ -63,7 +63,7 @@ Charakuru 是以使用 Codex 为前提设计的套件。本 Skill 面向由 Clau
 - bash：Windows 使用 [Git for Windows](https://gitforwindows.org/)（Git Bash，附带 `unzip` 和 `cygpath`），macOS 使用系统自带的 bash 即可
 - 可选：Pillow（用于制作对比图）
 
-编写时的运行环境：Charakuru 1.1.0、Blender 5.2、Windows（制作）和 macOS（验证）。脚本依赖套件内部的函数和文件结构，套件更新后可能无法运行。
+对应的套件：Charakuru 1.1.1。制作在 1.1.0 上进行，1.1.1 的变更（VRM 骨骼绑定、上传时的朝向、基本姿势与手指的自动处理、表情整合进 VRM）是通过阅读套件的差异反映的。Blender 5.2、Windows（制作）和 macOS（验证）。脚本依赖套件内部的函数和文件结构，套件更新后可能无法运行。
 
 ## 注意事项
 

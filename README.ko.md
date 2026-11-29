@@ -28,14 +28,14 @@ Charakuru는 Codex로 작업하는 것을 전제로 한 키트입니다. 이 Ski
 | `rotate_fbx.py` | Tripo에서 돌려받은 FBX(리그 없음)의 방향을 Z축 회전으로 보정 |
 | `inspect_rig.py` | 본의 계층·위치와 메시의 웨이트·셰이프 키·재질을 목록으로 출력 |
 | `vrma_arm_angles.mjs` | 동작 확인용 모션(VRMA)의 팔 각도를 확인해 기본 자세의 어긋남을 찾음 |
-| `fix_tpose.py` | 기본 자세를 정확한 T포즈로 보정하고 아래팔·손 콜라이더를 추가 |
+| `fix_tpose.py` | 기본 자세를 정확한 T포즈로 보정하고 아래팔·손 콜라이더를 추가(키트 1.1.0 이하로 만든 모델용. 1.1.1은 키트가 자동으로 정리) |
 | `ea_run.py` | 키트의 표정 헬퍼를 백그라운드 Blender에 attach하고 스니펫을 실행 |
 | `ea_zoom.py` | 표정 클로즈업 촬영(카메라 클리핑·상태 저장 관련 주의점 반영) |
 | `ea_mouth_arcs.py` | 구멍이 없는 입술 이음매에서 위아래 입술 가장자리의 호를 구함 |
 | `ea_mouth_parts.py` | 입안의 별도 파츠가 입술을 따라 움직이게 하고, 입을 벌리는 표정을 확대 |
 | `grid_crop.py` / `contact.py` / `label_grid.py` | 기준점을 읽기 위한 확대 격자, 비교용 콘택트 시트 |
-| `make_vrm_expressions.py` | 표정 키를 VRM 1.0 표정에 할당해 다른 이름의 VRM으로 내보내기(`--no-mouth`는 눈과 눈썹만) |
-| `patch_vrm.mjs` | 앱이 내보낸 VRM의 메타데이터(이름·작성자·이용 조건)를 파생 VRM에 복사 |
+| `make_vrm_expressions.py` | 표정 키를 VRM 1.0 표정에 할당해 다른 이름의 VRM으로 내보내기(`--no-mouth`는 눈과 눈썹만. 키트 1.1.0 이하용. 1.1.1은 키트가 VRM에 통합) |
+| `patch_vrm.mjs` | 앱이 내보낸 VRM의 메타데이터(이름·작성자·이용 조건)를 파생 VRM에 복사(키트 1.1.0 이하용) |
 
 ## 사용 방법
 
@@ -63,7 +63,7 @@ Charakuru는 Codex로 작업하는 것을 전제로 한 키트입니다. 이 Ski
 - bash: Windows는 [Git for Windows](https://gitforwindows.org/)(Git Bash. `unzip`·`cygpath`도 포함), macOS는 기본 bash로 동작합니다
 - 선택: Pillow(비교 이미지 생성)
 
-작성 시 동작 환경: Charakuru 1.1.0, Blender 5.2, Windows(제작)와 macOS(검증). 스크립트는 키트 내부의 함수와 파일 배치에 의존하므로, 키트 업데이트로 동작하지 않게 될 수 있습니다.
+대응 키트: Charakuru 1.1.1. 제작은 1.1.0에서 했고, 1.1.1의 변경(VRM 본 리깅, 업로드 시 방향, 기본 자세와 손가락의 자동 처리, 표정의 VRM 통합)은 키트의 차이를 읽고 반영했습니다. Blender 5.2, Windows(제작)와 macOS(검증). 스크립트는 키트 내부의 함수와 파일 배치에 의존하므로, 키트 업데이트로 동작하지 않게 될 수 있습니다.
 
 ## 주의
 

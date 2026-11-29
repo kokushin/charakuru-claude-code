@@ -4,7 +4,7 @@
 
 | もの | 確認方法・メモ |
 | --- | --- |
-| きゃらくる配布キット | 専用配布 ZIP を展開したフォルダ（`AGENTS.md`、`package.json`、`server.mjs`、`public/`、`scripts/`、`skills/` が同じ階層）。GitHub の自動生成「Source code」ZIP とは別物 |
+| きゃらくる配布キット | 1.1.1 を前提にしている（`package.json` の `version` で確認）。専用配布 ZIP を展開したフォルダ（`AGENTS.md`、`package.json`、`server.mjs`、`public/`、`scripts/`、`skills/` が同じ階層）。GitHub の自動生成「Source code」ZIP とは別物 |
 | Node.js 22 以上 | `node -v`。キットのルートで `npm start` → `http://127.0.0.1:8766`。ターミナルは開いたまま（Claude Code ならバックグラウンド実行） |
 | Blender 5.2 以降 | `BLENDER` 環境変数に実行ファイルを入れ、すべて `"$BLENDER" -b --factory-startup --python-exit-code 1 --python ...` で呼ぶ（`blender` は通常 PATH にない）。例: Windows `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`、macOS `/Applications/Blender.app/Contents/MacOS/Blender` |
 | VRM Add-on for Blender | Blender の拡張機能として導入。`--factory-startup` でも読み込まれる |

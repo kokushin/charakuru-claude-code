@@ -28,14 +28,14 @@ Charakuru is a kit designed for working with Codex. This skill covers what chang
 | `rotate_fbx.py` | Fixes the orientation of an unrigged FBX returned by Tripo with a Z-axis rotation |
 | `inspect_rig.py` | Lists the bone hierarchy and positions, and mesh weights, shape keys and materials |
 | `vrma_arm_angles.mjs` | Checks the arm angles in the motion-check VRMA to find a rest-pose offset |
-| `fix_tpose.py` | Corrects the rest pose to a true T-pose and adds forearm and hand colliders |
+| `fix_tpose.py` | Corrects the rest pose to a true T-pose and adds forearm and hand colliders (for models made with kit 1.1.0 or earlier; 1.1.1 does this automatically) |
 | `ea_run.py` | Attaches the kit's expression helper in background Blender and runs a snippet |
 | `ea_zoom.py` | Close-up expression captures (handles the camera clipping and session-state pitfalls) |
 | `ea_mouth_arcs.py` | Finds the upper and lower lip arcs on a lip seam that has no opening |
 | `ea_mouth_parts.py` | Makes separate inner-mouth parts follow the lips and enlarges open-mouth expressions |
 | `grid_crop.py` / `contact.py` / `label_grid.py` | Zoomed grids for reading landmarks, contact sheets for comparison |
-| `make_vrm_expressions.py` | Binds expression keys to VRM 1.0 expressions and exports a separate VRM (`--no-mouth` for eyes and brows only) |
-| `patch_vrm.mjs` | Copies the metadata (name, authors, usage terms) of the app-exported VRM into a derived VRM |
+| `make_vrm_expressions.py` | Binds expression keys to VRM 1.0 expressions and exports a separate VRM (`--no-mouth` for eyes and brows only; for kit 1.1.0 or earlier, since 1.1.1 integrates expressions into the VRM itself) |
+| `patch_vrm.mjs` | Copies the metadata (name, authors, usage terms) of the app-exported VRM into a derived VRM (for kit 1.1.0 or earlier) |
 
 ## Usage
 
@@ -63,7 +63,7 @@ Charakuru is a kit designed for working with Codex. This skill covers what chang
 - bash: on Windows, [Git for Windows](https://gitforwindows.org/) (Git Bash, which also ships `unzip` and `cygpath`); on macOS, the stock bash works
 - Optional: Pillow (for comparison images)
 
-Tested with: Charakuru 1.1.0, Blender 5.2, Windows (production) and macOS (verification). The scripts depend on functions and the file layout inside the kit, so kit updates may break them.
+Kit version: Charakuru 1.1.1. The production ran on 1.1.0; the 1.1.1 changes (VRM-bone rigging, upload orientation, automatic rest pose and finger weights, expressions integrated into the VRM) were applied by reading the kit's diff. Blender 5.2, Windows (production) and macOS (verification). The scripts depend on functions and the file layout inside the kit, so kit updates may break them.
 
 ## Notes
 
